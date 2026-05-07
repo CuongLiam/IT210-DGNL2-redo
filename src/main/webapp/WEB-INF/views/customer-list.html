@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Danh sách khách hàng</title>
+
+  <style>
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    td, th {
+      border: 1px solid black;
+      padding: 8px;
+    }
+
+    .top {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Danh sách khách hàng</h1>
+
+<div class="top">
+
+  <a th:href="@{/customers/create}">
+    Thêm mới
+  </a>
+
+  <form th:action="@{/customers}" method="get">
+
+    <input type="text"
+           name="keyword"
+           placeholder="Tìm tên hoặc SĐT"
+           th:value="${keyword}">
+
+    <button type="submit">
+      Tìm kiếm
+    </button>
+
+  </form>
+
+</div>
+
+<p th:if="${#lists.isEmpty(customers)}">
+  Chưa có khách hàng nào trong hệ thống.
+</p>
+
+<table th:unless="${#lists.isEmpty(customers)}">
+
+  <tr>
+    <th>STT</th>
+    <th>Họ tên</th>
+    <th>SĐT</th>
+    <th>Email</th>
+    <th>Loại KH</th>
+    <th>Điểm</th>
+    <th>Thao tác</th>
+  </tr>
+
+  <tr th:each="c, stat : ${customers}">
+
+    <td th:text="${stat.count}"></td>
+
+    <td th:text="${c.fullName}"></td>
+
+    <td th:text="${c.phone}"></td>
+
+    <td th:text="${c.email}"></td>
+
+    <td th:text="${c.customerType}"></td>
+
+    <td th:text="${c.loyaltyPoints}"></td>
+
+    <td>
+
+      <a th:href="@{/customers/edit/{id}(id=${c.id})}">
+        Sửa
+      </a>
+
+      <a th:href="@{/customers/delete/{id}(id=${c.id})}"
+         onclick="return confirm('Xóa khách hàng này?')">
+        Xóa
+      </a>
+
+    </td>
+
+  </tr>
+
+</table>
+
+</body>
+</html>

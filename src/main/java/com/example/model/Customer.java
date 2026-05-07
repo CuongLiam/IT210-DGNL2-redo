@@ -11,7 +11,7 @@ public class Customer {
 
     @NotBlank(message = "Sdt ko duoc de trong")
     @Pattern(
-            regexp = "^(0\\d{9, 10})$",
+            regexp = "^(0\\d{9,10})$",
             message = "SĐT phải có 10-11 số"
     )
     private String phone;
@@ -19,6 +19,10 @@ public class Customer {
     @NotBlank(message = "Email không được để trống")
     @Email(message = "Email không hợp lệ")
     private String email;
+
+    @Size(max = 200,
+            message = "Địa chỉ tối đa 200 ký tự")
+    private String address;
 
     @NotBlank(message = "Chọn loại khách hàng")
     @Pattern(
@@ -36,12 +40,12 @@ public class Customer {
 
     public Customer() {
     }
-
-    public Customer(Long id, String fullName, String phone, String email, String customerType, Integer loyaltyPoints) {
+    public Customer(Long id, String fullName, String phone, String email, String address, String customerType, Integer loyaltyPoints) {
         this.id = id;
         this.fullName = fullName;
         this.phone = phone;
         this.email = email;
+        this.address = address;
         this.customerType = customerType;
         this.loyaltyPoints = loyaltyPoints;
     }
@@ -60,6 +64,14 @@ public class Customer {
 
     public void setFullName(String fullName) {
         this.fullName = fullName;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
     }
 
     public String getPhone() {
